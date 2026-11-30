@@ -6,6 +6,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) 
 
 ## [Unreleased]
 
+## [0.60.2] - 2026-11-30
+
+### Changed
+- **`@uluops/sdk-core` 0.22.0 → 0.23.0, `@uluops/ops-sdk` 7.4.1 → 7.4.2 and `@uluops/registry-sdk` 0.64.4 → 0.64.5** (exact pins, together; the two SDK patches only move their own sdk-core pin, so the tree keeps ONE sdk-core).
+  - 0.23.0 adds a `previousVersion` option to `describeRegistryArtifact` and documents the registry host as an identity. Core calls neither; `describeArtifact`, which core calls at spawn, is unchanged.
+  - The writer stamp reads `core@0.60.2 … ops-sdk@7.4.2`, so a save's default idempotency key changes across this upgrade, as for any version change.
+
 ## [0.60.1] - 2026-11-30
 
 ### Changed
