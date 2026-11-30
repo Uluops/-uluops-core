@@ -6,6 +6,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) 
 
 ## [Unreleased]
 
+## [0.60.1] - 2026-11-30
+
+### Changed
+- **`@uluops/sdk-core` 0.21.0 → 0.22.0, `@uluops/ops-sdk` 7.4.0 → 7.4.1 and `@uluops/registry-sdk` 0.64.3 → 0.64.4** (exact pins, together; ops-sdk 7.4.1 and registry-sdk 0.64.4 only move their own sdk-core pin, so the tree keeps ONE sdk-core, whose error guards are `instanceof` checks).
+  - What 0.22.0 changes is `describeRegistryArtifact` (it takes `org`; its host defaults to `registry.uluops.ai` with a `ULUOPS_REGISTRY_HOST` override). Core does not call it. `describeArtifact`, which core calls at spawn, is unchanged byte for byte.
+  - 0.22.0 also carries 0.21.1's fix: `describeArtifact` resolves a target reached through a symlink instead of refusing it. Core 0.60.0 saved such runs with no artifact (counted in A5), and now declares them. Tracker `13cd12d7` ("core/cli still pin 0.21.0") is resolved for core by this release.
+  - The writer stamp reads `core@0.60.1 … ops-sdk@7.4.1`, so a save's default idempotency key changes across this upgrade. As with any version change, a retry that spans it without an explicit `idempotencyKey` can write a second run.
+
 ## [0.60.0] - 2026-11-26
 
 ### Added
