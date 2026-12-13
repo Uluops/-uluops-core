@@ -14,6 +14,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) 
   - **A `timeout` of 0 or less, `NaN`, `Infinity` or above 2147483647** now throws `ConfigurationError` from `new UluOpsClient()` (the config boundary, like the API-key checks; issue 309875ff), not sdk-core's `ClientRefusedError` from inside client construction. Before, it was accepted and every request timed out at once.
   - The writer stamp reads `core@0.61.0 … ops-sdk@7.7.0`, so a save's default idempotency key changes across this upgrade, as for any version change.
 
+### Security
+- **`cross-spawn` 7.0.6 → 7.1.2** (lockfile; through `glob` → `foreground-child`). GHSA-ghv9-86vm-4v8m and two sibling advisories (command and argument injection on Windows) flag 7.0.0–7.1.0; published after 0.60.2, so `npm audit --audit-level=high` in `prepublishOnly` now refused the release. `minimatch` 10.2.5 → 10.2.6 came with the same non-breaking fix. Still reported, moderate and below the publish gate: `glob` / `minimatch` advisories whose fix is `glob` 15 (a major).
+
 ### Added
 - **`ClientRefusedError` and `isClientRefusedError`** re-exported from `@uluops/core` and its errors module, beside `ValidationError`.
 
