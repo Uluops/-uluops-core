@@ -9,10 +9,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) 
 ## [0.61.0] - 2026-12-13
 
 ### Changed
-- **`@uluops/sdk-core` 0.23.0 → 0.24.0, `@uluops/ops-sdk` 7.4.2 → 7.7.0 and `@uluops/registry-sdk` 0.64.5 → 0.66.0** (exact pins, together, so the tree keeps ONE sdk-core).
+- **`@uluops/sdk-core` 0.23.0 → 0.24.0, `@uluops/ops-sdk` 7.4.2 → 8.0.0 and `@uluops/registry-sdk` 0.64.5 → 0.66.0** (exact pins, together, so the tree keeps ONE sdk-core).
+  - **ops-sdk 8.0.0: its `InputValidationError` is a `ClientRefusedError`** (name `ClientRefusedError`, code `CLIENT_REFUSED`, status 400). Core lets it through unchanged where it already did: `submitRun` / `validateRun` payload refusals and an invalid workspace org from `resolveConfig`. A check on `error.name === 'InputValidationError'` stops matching; `instanceof InputValidationError` still works.
   - **Refusals before sending are `ClientRefusedError`** (code `CLIENT_REFUSED`, a `ValidationError` subclass, no `requestId`): an id or name of `.` or `..` in a request path, and registry-sdk's own argument checks (empty names, bad versions, limits). They still pass `isValidationError`; their `code` is `CLIENT_REFUSED`, not `VALIDATION_ERROR`. A 400 from an API is unchanged.
   - **A `timeout` of 0 or less, `NaN`, `Infinity` or above 2147483647** now throws `ConfigurationError` from `new UluOpsClient()` (the config boundary, like the API-key checks; issue 309875ff), not sdk-core's `ClientRefusedError` from inside client construction. Before, it was accepted and every request timed out at once.
-  - The writer stamp reads `core@0.61.0 … ops-sdk@7.7.0`, so a save's default idempotency key changes across this upgrade, as for any version change.
+  - The writer stamp reads `core@0.61.0 … ops-sdk@8.0.0`, so a save's default idempotency key changes across this upgrade, as for any version change.
 
 ### Security
 - **`cross-spawn` 7.0.6 → 7.1.2** (lockfile; through `glob` → `foreground-child`). GHSA-ghv9-86vm-4v8m and two sibling advisories (command and argument injection on Windows) flag 7.0.0–7.1.0; published after 0.60.2, so `npm audit --audit-level=high` in `prepublishOnly` now refused the release. `minimatch` 10.2.5 → 10.2.6 came with the same non-breaking fix. Still reported, moderate and below the publish gate: `glob` / `minimatch` advisories whose fix is `glob` 15 (a major).

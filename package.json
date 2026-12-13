@@ -58,7 +58,7 @@
     "@ai-sdk/anthropic": "3.0.127",
     "@ai-sdk/google": "3.0.130",
     "@ai-sdk/openai": "3.0.124",
-    "@uluops/ops-sdk": "7.7.0",
+    "@uluops/ops-sdk": "8.0.0",
     "@uluops/registry-sdk": "0.66.0",
     "@uluops/sdk-core": "0.24.0",
     "@uluops/taxonomy": "1.0.3",
