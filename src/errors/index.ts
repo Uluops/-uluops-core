@@ -516,4 +516,8 @@ export {
   // mirrors sdk-core's checks and throws ConfigurationError at the boundary.
   ValidationError,
   isValidationError,
+  // ClientRefusedError (sdk-core 0.24.0) is the ValidationError subclass for input an SDK refused
+  // before sending; isClientRefusedError tells it from an API 400.
+  ClientRefusedError,
+  isClientRefusedError,
 } from '@uluops/sdk-core/errors';

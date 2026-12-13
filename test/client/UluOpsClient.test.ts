@@ -275,6 +275,19 @@ describe('UluOpsClient', () => {
       expect(() => resolveConfig({ apiKey: 'ulr_short' }, {})).not.toThrow('ulr_short');
     });
 
+    it.each([0, -1, Number.NaN, Number.POSITIVE_INFINITY, 2 ** 31])('throws ConfigurationError (not sdk-core ClientRefusedError) for timeout %s', (timeout) => {
+      // Mirrors sdk-core 0.24.0's timeout range at the config boundary (issue 309875ff pattern).
+      const key = { apiKey: 'ulr_from-config-01234567' };
+      expect(() => resolveConfig({ ...key, timeout }, {})).toThrow(ConfigurationError);
+      expect(() => resolveConfig({ ...key, timeout }, {})).toThrow('Invalid timeout');
+    });
+
+    it('accepts the largest timeout sdk-core allows, and defaults an omitted one', () => {
+      const key = { apiKey: 'ulr_from-config-01234567' };
+      expect(resolveConfig({ ...key, timeout: 2 ** 31 - 1 }, {}).timeout).toBe(2 ** 31 - 1);
+      expect(resolveConfig(key, {}).timeout).toBeGreaterThan(0);
+    });
+
     it('accepts API key from config', () => {
       expect(() => resolveConfig({ apiKey: 'ulr_from-config-01234567' }, {})).not.toThrow();
     });

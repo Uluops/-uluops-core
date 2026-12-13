@@ -6,6 +6,17 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) 
 
 ## [Unreleased]
 
+## [0.61.0] - 2026-12-13
+
+### Changed
+- **`@uluops/sdk-core` 0.23.0 → 0.24.0, `@uluops/ops-sdk` 7.4.2 → 7.7.0 and `@uluops/registry-sdk` 0.64.5 → 0.66.0** (exact pins, together, so the tree keeps ONE sdk-core).
+  - **Refusals before sending are `ClientRefusedError`** (code `CLIENT_REFUSED`, a `ValidationError` subclass, no `requestId`): an id or name of `.` or `..` in a request path, and registry-sdk's own argument checks (empty names, bad versions, limits). They still pass `isValidationError`; their `code` is `CLIENT_REFUSED`, not `VALIDATION_ERROR`. A 400 from an API is unchanged.
+  - **A `timeout` of 0 or less, `NaN`, `Infinity` or above 2147483647** now throws `ConfigurationError` from `new UluOpsClient()` (the config boundary, like the API-key checks; issue 309875ff), not sdk-core's `ClientRefusedError` from inside client construction. Before, it was accepted and every request timed out at once.
+  - The writer stamp reads `core@0.61.0 … ops-sdk@7.7.0`, so a save's default idempotency key changes across this upgrade, as for any version change.
+
+### Added
+- **`ClientRefusedError` and `isClientRefusedError`** re-exported from `@uluops/core` and its errors module, beside `ValidationError`.
+
 ## [0.60.2] - 2026-11-30
 
 ### Changed

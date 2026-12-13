@@ -1,7 +1,7 @@
 {
   "counts": {
     "json-parse": 8,
-    "public-api-arg": 32,
+    "public-api-arg": 33,
     "ai-sdk-response": 38,
     "dynamic-import": 1,
     "service-response": 28,
@@ -76,12 +76,13 @@
     "src/client/UluOpsClient.ts|process-env|maxSteps: resolveMaxSteps(config.maxSteps, env['ULUOPS_MAX_STEPS']),",
     "src/client/UluOpsClient.ts|process-env|return env['GOOGLE_GENERATIVE_AI_API_KEY'];",
     "src/client/UluOpsClient.ts|process-env|trackingEnabled: config.trackingEnabled ?? (env['ULUOPS_TRACKING_ENABLED'] !== 'false'),",
+    "src/client/UluOpsClient.ts|public-api-arg|`Invalid timeout: ${String(config.timeout)} (expected milliseconds greater than 0 and at most ${MAX_TIMEOUT_MS}).`,",
     "src/client/UluOpsClient.ts|public-api-arg|const t = resolveThinkingMode(ai?.extendedThinking, env['ULUOPS_EXTENDED_THINKING']);",
+    "src/client/UluOpsClient.ts|public-api-arg|const timeout = config.timeout ?? DEFAULT_TIMEOUT_MS;",
     "src/client/UluOpsClient.ts|public-api-arg|contextBudget: config.contextBudget,",
     "src/client/UluOpsClient.ts|public-api-arg|defaultThinkingBudget: config.defaultThinkingBudget ?? 10_000,",
     "src/client/UluOpsClient.ts|public-api-arg|maxConcurrency: finitePositive(config.maxConcurrency)",
     "src/client/UluOpsClient.ts|public-api-arg|maxRetries: config.maxRetries,",
-    "src/client/UluOpsClient.ts|public-api-arg|timeout: config.timeout ?? DEFAULT_TIMEOUT_MS,",
     "src/client/UluOpsClient.ts|public-api-arg|timeoutMs: this.config.timeout,",
     "src/client/UluOpsClient.ts|public-api-arg|timeoutMs: this.config.timeout,#2",
     "src/client/UluOpsClient.ts|public-api-arg|timeoutMs: this.config.timeout,#3",

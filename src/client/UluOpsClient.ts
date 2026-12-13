@@ -10,7 +10,7 @@ import { CommandExecutor } from '../executor/CommandExecutor.js';
 import { WorkflowExecutor } from '../executor/WorkflowExecutor.js';
 import { PipelineExecutor } from '../executor/PipelineExecutor.js';
 import { createLogger } from '@uluops/sdk-core';
-import { MIN_API_KEY_LENGTH } from '@uluops/sdk-core/config';
+import { MIN_API_KEY_LENGTH, MAX_TIMEOUT_MS } from '@uluops/sdk-core/config';
 import { ConfigurationError, hasBilledMetrics } from '../errors/index.js';
 import { crashMetrics } from '../utils/crashMetrics.js';
 import { formatErrorMessage } from '../utils/formatError.js';
@@ -835,6 +835,18 @@ export function resolveConfig(config: UluOpsConfig, env: NodeJS.ProcessEnv = pro
     );
   }
 
+  // Mirror sdk-core 0.24.0's timeout range HERE for the same reason as the key floor above: left to
+  // sdk-core, an out-of-range timeout throws its ClientRefusedError from inside client construction,
+  // outside this package's ConfigurationError contract (issue 309875ff; tier-2 review 2026-12-13).
+  // EXTERNAL-OK: a range check that refuses, never arithmetic; the bound is sdk-core's own constant.
+  const timeout = config.timeout ?? DEFAULT_TIMEOUT_MS;
+  if (!(timeout > 0 && timeout <= MAX_TIMEOUT_MS)) {
+    throw new ConfigurationError(
+      // EXTERNAL-OK: the raw value is echoed into the refusal message only; it is never used as a number here.
+      `Invalid timeout: ${String(config.timeout)} (expected milliseconds greater than 0 and at most ${MAX_TIMEOUT_MS}).`,
+    );
+  }
+
   const registryUrl = config.registryUrl ?? env['ULUOPS_REGISTRY_URL'] ?? 'https://api.uluops.ai/api/v1/registry';
   const submissionUrl = config.submissionUrl ?? env['ULUOPS_SUBMISSION_URL'] ?? 'https://api.uluops.ai/api/v1';
   const dashboardUrl = config.dashboardUrl ?? env['ULUOPS_DASHBOARD_URL'] ?? 'https://app.uluops.ai';
@@ -879,9 +891,8 @@ export function resolveConfig(config: UluOpsConfig, env: NodeJS.ProcessEnv = pro
     trackingEnabled: config.trackingEnabled ?? (env['ULUOPS_TRACKING_ENABLED'] !== 'false'),
     // Pass-through: a callback, nothing to default or resolve.
     onSecurityEvent: config.onSecurityEvent,
-    // EXTERNAL-OK: an HTTP/SDK timeout handed straight to a client that validates its own options; it reaches
-    // no arithmetic and no threshold in this package.
-    timeout: config.timeout ?? DEFAULT_TIMEOUT_MS,
+    // Range-checked above; handed straight to the SDK clients.
+    timeout,
     defaultProject: config.defaultProject ?? env['ULUOPS_PROJECT'],
     writer: config.writer,
     // EXTERNAL-OK: the raw value is only forwarded here; it is seamed through finitePositive and capped

@@ -243,4 +243,6 @@ export {
   TimeoutError,
   ValidationError,
   isValidationError,
+  ClientRefusedError,
+  isClientRefusedError,
 } from './errors/index.js';
